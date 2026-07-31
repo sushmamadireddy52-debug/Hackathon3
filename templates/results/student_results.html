@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Your Results | EduNova{% endblock %}
+
+{% block content %}
+<div class="container page-container">
+    <div class="section-header">
+        <div>
+            <h1>Your Academic Results</h1>
+            <p class="meta">Hall Ticket: <strong>{{ student.hall_ticket }}</strong></p>
+        </div>
+        <a class="btn btn-secondary" href="{% url 'results:result_list' %}">New Search</a>
+    </div>
+
+    {% if results %}
+    <article class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                    <th>Last Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                <tr>
+                    <td>{{ result.course.title }}</td>
+                    <td><strong>{{ result.score }}/{{ result.course.level }}</strong></td>
+                    <td>
+                        <span class="status-pill" style="padding: 10px 16px; border-radius: 999px; background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; font-weight: 700;">
+                            {{ result.grade }}
+                        </span>
+                    </td>
+                    <td>{{ result.updated_at|date:'M d, Y' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+    <section class="card panel-card">
+        <h2>Recent Attendance</h2>
+        <ul class="item-list">
+            {% for record in attendance %}
+            <li>{{ record.course.title }} • {{ record.date|date:'M d, Y' }} — <strong>{{ record.status }}</strong></li>
+            {% empty %}
+            <li>No attendance records available.</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% else %}
+    <article class="card card-empty">
+        <p class="muted" style="font-size: 1.1rem;">No results available yet. Please check back later.</p>
+    </article>
+    {% endif %}
+</div>
+{% endblock %}

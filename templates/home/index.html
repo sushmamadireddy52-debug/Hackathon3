@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% block title %}Home | EduNova{% endblock %}
+
+{% block content %}
+<section class="hero hero-home">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <span class="eyebrow">Learn with confidence</span>
+            <h1>A friendly educational dashboard for students and teachers.</h1>
+            <p>EduNova brings courses, attendance, quizzes, assignments, and results into a clean, polished student experience.</p>
+            <div class="hero-actions">
+                <a class="btn" href="/courses/">Browse Courses</a>
+                {% if user.is_authenticated and student_profile %}
+                <a class="btn btn-secondary" href="/student/dashboard/">View Dashboard</a>
+                {% else %}
+                <a class="btn btn-secondary" href="/accounts/login/">Sign In</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="hero-stat-card hero-panel">
+            <div class="hero-panel-header">
+                <p class="stat-label">EduNova Dashboard</p>
+                <span class="pill pill-primary">Student Ready</span>
+            </div>
+            <p class="hero-panel-copy">All the learning tools you need in one professional platform.</p>
+            <div class="stats-grid">
+                <div class="stat-block">
+                    <span>{{ course_count|default:0 }}</span>
+                    <p>Courses</p>
+                </div>
+                <div class="stat-block">
+                    <span>{{ assignment_count|default:0 }}</span>
+                    <p>Assignments</p>
+                </div>
+                <div class="stat-block">
+                    <span>{{ quiz_count|default:0 }}</span>
+                    <p>Quizzes</p>
+                </div>
+                <div class="stat-block">
+                    <span>{{ attendance_count|default:0 }}</span>
+                    <p>Attendance</p>
+                </div>
+            </div>
+            {% if student_profile %}
+            <div class="student-progress-card">
+                <div class="section-header">
+                    <div>
+                        <h3>Your Learning Progress</h3>
+                        <p>Build momentum with real streak, assignment, and quiz progress right on the home page.</p>
+                    </div>
+                    <span class="section-pill">🔥 {{ student_profile.streak_days }} Day Streak</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-block">
+                        <span>🔥 {{ student_profile.streak_days }}</span>
+                        <p>Streak Days</p>
+                    </div>
+                    <div class="stat-block">
+                        <span>{{ student_profile.completed_assignments }}</span>
+                        <p>Assignments Completed</p>
+                    </div>
+                    <div class="stat-block">
+                        <span>{{ student_profile.completed_quizzes }}</span>
+                        <p>Quizzes Completed</p>
+                    </div>
+                    <div class="stat-block">
+                        <span>{{ student_profile.points }}</span>
+                        <p>Points</p>
+                    </div>
+                </div>
+                <div class="progress-meter-card">
+                    <div class="meter-label">Starter Score</div>
+                    <div class="meter-value-row">
+                        <span class="meter-icon">⚡</span>
+                        <meter class="progress-meter" min="10" max="100" low="40" high="80" optimum="100" value="{{ starter_score }}">
+                            {{ starter_score }}
+                        </meter>
+                        <span class="meter-score">{{ starter_score }}</span>
+                    </div>
+                    <div class="meter-scale">
+                        <span>10</span>
+                        <span>50</span>
+                        <span>100</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-pill-grid container">
+        <div class="pill-card">
+            <h4>Friendly for learners</h4>
+            <p>Simple navigation, bright visuals, and instant progress updates.</p>
+        </div>
+        <div class="pill-card">
+            <h4>Teacher-friendly</h4>
+            <p>Manage courses, assignments, and results with ease.</p>
+        </div>
+        <div class="pill-card">
+            <h4>Mobile-ready</h4>
+            <p>Responsive pages that work on phones, tablets and desktops.</p>
+        </div>
+    </div>
+</section>
+
+<section class="home-highlights container">
+    <div class="section-header">
+        <div>
+            <h2>Why EduNova?</h2>
+            <p>A student-first platform with friendly visual design and clear progress tracking.</p>
+        </div>
+        <span class="section-pill">Fast onboarding</span>
+    </div>
+
+    <div class="grid highlight-grid">
+        <article class="feature-card feature-icon">
+            <h3>Quick course discovery</h3>
+            <p>Find the right course quickly with clean cards and helpful metadata.</p>
+        </article>
+        <article class="feature-card feature-icon">
+            <h3>Progress overview</h3>
+            <p>Track streaks, assignments, quizzes, and attendance on a single dashboard.</p>
+        </article>
+        <article class="feature-card feature-icon">
+            <h3>Professional interface</h3>
+            <p>Modern spacing, readable typography, and friendly colors make learning enjoyable.</p>
+        </article>
+        <article class="feature-card feature-icon">
+            <h3>Student-first tools</h3>
+            <p>Everything is designed to keep learners moving forward and staying motivated.</p>
+        </article>
+    </div>
+</section>
+
+<section class="course-preview container">
+    <div class="section-header">
+        <div>
+            <h2>Featured Courses</h2>
+            <p>Explore the top courses available right now.</p>
+        </div>
+        <a href="/courses/" class="text-link">View all courses</a>
+    </div>
+    <div class="grid">
+        {% for course in courses %}
+        <article class="card course-card">
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description|truncatechars:140 }}</p>
+            <div class="course-meta">
+                <span>{{ course.level }}</span>
+                <span>{{ course.duration_hours }} hrs</span>
+            </div>
+            <a class="btn small" href="{{ course.get_absolute_url }}">View Course</a>
+        </article>
+        {% empty %}
+        <article class="card card-empty">
+            <h3>No courses found</h3>
+            <p>Create course content from Django admin or run the demo seeder to populate the site.</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-cta container">
+    <div class="cta-card">
+        <h2>Ready to get started?</h2>
+        <p>Join EduNova and make your learning journey smooth, engaging, and easy to manage.</p>
+        <div class="hero-actions">
+            <a class="btn" href="/accounts/register/">Create Account</a>
+            <a class="btn btn-secondary" href="/courses/">Explore Courses</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

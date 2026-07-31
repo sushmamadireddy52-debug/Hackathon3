@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}{{ course.title }} | EduNova{% endblock %}
+
+{% block content %}
+<div class="container page-section course-detail">
+    <article class="card course-detail-card">
+        <div class="course-header">
+            <div>
+                <span class="eyebrow">Course Details</span>
+                <h1>{{ course.title }}</h1>
+                <p class="course-meta">{{ course.level }} • {{ course.duration_hours }} hours</p>
+            </div>
+            <div>
+                <a class="btn" href="/student/dashboard/">Dashboard</a>
+            </div>
+        </div>
+
+        <div class="course-body">
+            <div>
+                <h2>Overview</h2>
+                <p>{{ course.description }}</p>
+            </div>
+            {% if course.topics.all %}
+            <div class="course-aside">
+                <div class="info-card">
+                    <h3>Course Content</h3>
+                    <ol class="topic-list">
+                        {% for topic in course.topics.all %}
+                        <li>
+                            <strong><a href="{{ topic.get_absolute_url }}">{{ topic.title }}</a></strong>
+                            <p>{{ topic.description }}</p>
+                            {% if topic.content %}
+                            <div class="topic-content">{{ topic.content|linebreaks }}</div>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+            {% endif %}
+            <div class="course-aside">
+                {% if course.instructor %}
+                <div class="info-card">
+                    <h3>Instructor</h3>
+                    <p>{{ course.instructor.user.get_full_name|default:course.instructor.user.username }}</p>
+                </div>
+                {% endif %}
+                <div class="info-card">
+                    <h3>Created On</h3>
+                    <p>{{ course.created_at|date:'F j, Y' }}</p>
+                </div>
+                <div class="info-card">
+                    <h3>Status</h3>
+                    <p>{{ course.active|yesno:'Active,Archived' }}</p>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+{% endblock %}

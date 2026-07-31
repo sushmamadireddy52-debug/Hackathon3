@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduNova - Educational Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">EduNova</a>
+            <button class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+            <nav class="site-nav">
+                <a href="/">Home</a>
+                <a href="/courses/">Courses</a>
+                <a href="/assignments/">Assignments</a>
+                <a href="/attendance/">Attendance</a>
+                <a href="/quiz/">Quiz</a>
+                <a href="/results/">Results</a>
+                <a href="/student/dashboard/">Dashboard</a>
+                <a href="/teacher/dashboard/">Teacher</a>
+                {% if user.is_authenticated %}
+                    <a href="/accounts/logout/">Logout</a>
+                {% else %}
+                    <a href="/accounts/login/">Login</a>
+                    <a href="/accounts/register/">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>EduNova</strong>
+                <p>Professional learning platform for students and teachers.</p>
+            </div>
+            <div class="footer-links">
+                <a href="/courses/">Courses</a>
+                <a href="/assignments/">Assignments</a>
+                <a href="/results/">Results</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

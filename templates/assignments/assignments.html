@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Assignments | EduNova{% endblock %}
+
+{% block content %}
+<div class="container page-section">
+    <div class="section-header">
+        <div>
+            <h1>Assignments</h1>
+            <p>All active assignments from your enrolled courses.</p>
+        </div>
+        <span class="section-pill">{{ assignments|length }} Active</span>
+    </div>
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Assignment</th>
+                    <th>Course</th>
+                    <th>Due Date</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assignment in assignments %}
+                <tr>
+                    <td>{{ assignment.title }}</td>
+                    <td>{{ assignment.course.title }}</td>
+                    <td>{{ assignment.due_date }}</td>
+                    <td>{{ assignment.total_marks }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No assignments are available right now.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

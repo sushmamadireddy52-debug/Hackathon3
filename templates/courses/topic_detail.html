@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load markdown_extras %}
+{% block title %}{{ topic.title }} — {{ course.title }} | EduNova{% endblock %}
+
+{% block content %}
+<div class="container page-container">
+    <div class="section-header">
+        <div>
+            <h1>{{ topic.title }}</h1>
+            <p class="meta">Part of <a class="text-link" href="{{ course.get_absolute_url }}">{{ course.title }}</a></p>
+        </div>
+        <a class="btn btn-secondary" href="{{ course.get_absolute_url }}">Back to Course</a>
+    </div>
+
+    <article class="card">
+        {% if topic.description %}
+        <p class="lead" style="color: #475569; font-size: 1.05rem; line-height: 1.8; margin: 0 0 28px;">{{ topic.description }}</p>
+        {% endif %}
+
+        {% if topic.content %}
+        <div class="lesson-content" style="color: #334155; line-height: 1.8;">{{ topic.content|markdownify }}</div>
+        {% else %}
+        <p class="muted">No detailed content available yet.</p>
+        {% endif %}
+
+        <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #e2e8f0; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a class="btn btn-secondary" href="{{ course.get_absolute_url }}">← Back to Course</a>
+        </div>
+    </article>
+</div>
+
+<style>
+.lesson-content h2 {
+    margin-top: 32px;
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.lesson-content h3 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    color: #1e293b;
+}
+
+.lesson-content pre {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    padding: 18px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+.lesson-content code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.lesson-content ul, .lesson-content ol {
+    margin: 16px 0;
+    padding-left: 24px;
+}
+
+.lesson-content li {
+    margin: 8px 0;
+}
+
+.lead {
+    font-size: 1.2rem !important;
+    color: #1e293b;
+    font-weight: 500;
+}
+</style>
+{% endblock %}

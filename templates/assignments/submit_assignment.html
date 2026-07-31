@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Submit: {{ assignment.title }} | EduNova{% endblock %}
+
+{% block content %}
+<div class="container page-container">
+    <div class="section-header">
+        <h1>Submit: {{ assignment.title }}</h1>
+    </div>
+    
+    <article class="card">
+        <h2>Assignment Submission</h2>
+        <p class="muted">Submit your work by uploading a file or writing your answer below.</p>
+        
+        <form method="post" enctype="multipart/form-data" style="display: grid; gap: 18px;">
+            {% csrf_token %}
+            <div style="display: grid; gap: 12px;">
+                <label for="{{ form.content.id_for_label }}"><strong>Your Answer</strong></label>
+                {{ form.content }}
+                {% if form.content.errors %}
+                <span style="color: #7f1d1d; font-size: 0.9rem;">{{ form.content.errors }}</span>
+                {% endif %}
+            </div>
+            
+            <div style="display: grid; gap: 12px;">
+                <label for="{{ form.uploaded_file.id_for_label }}"><strong>Upload File (Optional)</strong></label>
+                {{ form.uploaded_file }}
+                {% if form.uploaded_file.errors %}
+                <span style="color: #7f1d1d; font-size: 0.9rem;">{{ form.uploaded_file.errors }}</span>
+                {% endif %}
+                <p class="muted" style="font-size: 0.9rem;">Accepted: PDF, DOC, DOCX, images. Max 50MB.</p>
+            </div>
+            
+            <div style="display: flex; gap: 12px;">
+                <button class="btn submit-button" type="submit">Submit Assignment</button>
+                <a class="btn btn-secondary" href="{% url 'assignments:assignment_detail' pk=assignment.pk %}">Cancel</a>
+            </div>
+        </form>
+    </article>
+</div>
+
+<style>
+form textarea {
+    min-height: 240px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+form input[type="file"] {
+    padding: 10px;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+</style>
+{% endblock %}

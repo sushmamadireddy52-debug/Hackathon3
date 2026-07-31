@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}View Results | EduNova{% endblock %}
+
+{% block content %}
+<div class="container auth-page">
+    <section class="auth-hero">
+        <span class="eyebrow">Check Your Performance</span>
+        <h1>View Your Results with Hall Ticket</h1>
+        <p>Enter your unique hall ticket number to access your course results, grades, and performance metrics.</p>
+        <ul class="feature-list">
+            <li>Secure access with hall ticket verification</li>
+            <li>View results across all enrolled courses</li>
+            <li>Track your academic performance</li>
+        </ul>
+    </section>
+
+    <section class="auth-card">
+        <h2>Enter Hall Ticket</h2>
+        <p class="hint">Your hall ticket number is your unique student identifier.</p>
+        
+        {% if messages %}
+        <div class="messages" style="margin-bottom: 18px;">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %}" style="padding: 12px; border-radius: 12px; background-color: #fee2e2; color: #7f1d1d; border: 1px solid #fecaca;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn submit-button" type="submit">View My Results</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

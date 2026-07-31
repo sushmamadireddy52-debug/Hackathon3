@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Register | EduNova{% endblock %}
+
+{% block content %}
+<div class="container auth-page">
+    <section class="auth-hero">
+        <span class="eyebrow">Join EduNova</span>
+        <h1>Create your student account in seconds.</h1>
+        <p>Sign up to start exploring courses, earning streaks, and tracking your progress across assessments.</p>
+        <ul class="feature-list">
+            <li>Safe and easy registration</li>
+            <li>Personalized learning dashboard</li>
+            <li>Support for assignments, quizzes, and attendance</li>
+        </ul>
+    </section>
+
+    <section class="auth-card">
+        <h2>Register an account</h2>
+        <p class="hint">Use a username and password you will remember.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+            <button class="btn submit-button" type="submit">Register</button>
+        </form>
+        <p class="hint">Already have an account? <a href="/accounts/login/">Sign in</a>.</p>
+    </section>
+</div>
+{% endblock %}

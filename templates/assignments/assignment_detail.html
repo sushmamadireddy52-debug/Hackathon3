@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}{{ assignment.title }} | EduNova{% endblock %}
+
+{% block content %}
+<div class="container page-container">
+    <div class="section-header">
+        <div>
+            <h1>{{ assignment.title }}</h1>
+            <p class="meta">Course: <a href="{{ assignment.course.get_absolute_url }}">{{ assignment.course.title }}</a></p>
+        </div>
+        {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'assignments:submit_assignment' pk=assignment.pk %}">Submit Assignment</a>
+        {% endif %}
+    </div>
+
+    <article class="card">
+        <div>
+            <h2>Assignment Details</h2>
+            <div class="content">{{ assignment.description }}</div>
+        </div>
+
+        <div class="stats-grid" style="margin-top: 24px;">
+            <div class="stat-block">
+                <span>{{ assignment.due_date }}</span>
+                <p>Due Date</p>
+            </div>
+            <div class="stat-block">
+                <span>{{ assignment.total_marks }}</span>
+                <p>Total Marks</p>
+            </div>
+        </div>
+    </article>
+
+    {% if user.is_authenticated %}
+    <article class="card" style="margin-top: 24px;">
+        <h2>Submission Status</h2>
+        {% if submissions %}
+        <div class="item-list">
+            {% for s in submissions %}
+            <div style="padding: 18px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px;">
+                    <span class="muted"><strong>Submitted:</strong> {{ s.submitted_at|date:'M d, Y - H:i' }}</span>
+                    {% if s.uploaded_file %}
+                    <a class="text-link" href="{{ s.uploaded_file.url }}">📥 Download</a>
+                    {% endif %}
+                </div>
+                {% if s.content %}
+                <div class="submission-content" style="color: #334155; font-size: 0.95rem;">{{ s.content|truncatewords:30 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted">No submissions yet. Click "Submit Assignment" to get started.</p>
+        {% endif %}
+    </article>
+    {% else %}
+    <article class="card card-empty">
+        <p><a class="text-link" href="/accounts/login/">Log in</a> to submit this assignment.</p>
+    </article>
+    {% endif %}
+</div>
+{% endblock %}
